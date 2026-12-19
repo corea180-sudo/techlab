@@ -14,7 +14,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path C:\FORE | Out-Null
           Invoke-WebRequest https://fore-kiosk-techlab.web.app/kiosk-step.ps1 -OutFile C:\FORE\step.ps1 -UseBasicParsing
           foreach ($s in 'clean','os','chrome','driver','agent','guardian','check') {
-            $p = Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File','C:\FORE\step.ps1',$s) -Wait -PassThru -NoNewWindow
+            $p = Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File','C:\FORE\step.ps1',$s) -PassThru -NoNewWindow; $null = $p.Handle; $p.WaitForExit()
             "=== 단계 $s 끝 코드 $($p.ExitCode)"
           }
       - name: 결과
