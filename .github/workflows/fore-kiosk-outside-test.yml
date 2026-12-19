@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: 원터치 설치 단계 (사무실 밖)
-        shell: powershell
+        shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path C:\FORE | Out-Null
           Invoke-WebRequest https://fore-kiosk-techlab.web.app/kiosk-step.ps1 -OutFile C:\FORE\step.ps1 -UseBasicParsing
@@ -19,7 +19,7 @@ jobs:
           }
       - name: 결과
         if: always()
-        shell: powershell
+        shell: pwsh
         run: |
           '--- 설치 기록'; Get-Content C:\FORE\setup-log.txt -Encoding UTF8 -ErrorAction SilentlyContinue
           '--- rd'; Get-ChildItem C:\FORE\rd* | ForEach-Object { "## $($_.Name)"; Get-Content $_.FullName -Encoding UTF8 }
@@ -35,5 +35,5 @@ jobs:
           '--- 서버 포트 밖에서'; foreach ($pt in 21115,21116,21117) { "$pt " + (Test-NetConnection fore-techlab.freemyip.com -Port $pt -WarningAction SilentlyContinue).TcpTestSucceeded }
       - name: 원격 접속 시험 대기 (10분)
         if: always()
-        shell: powershell
+        shell: pwsh
         run: Start-Sleep -Seconds 600
